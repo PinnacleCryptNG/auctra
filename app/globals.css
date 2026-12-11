@@ -244,6 +244,12 @@
   pointer-events: none;
 }
 
+/* Aomi ships generic welcome chips (swap, bridge, deploy). Auctra's starters
+   sit above the frame and are the ones that message the agent. */
+.auctra-aomi .aui-thread-welcome-suggestions {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .rise,
   .reveal {

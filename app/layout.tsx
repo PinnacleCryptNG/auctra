@@ -5,6 +5,7 @@ import "@fontsource-variable/fraunces/full-italic.css";
 import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
 import { siteUrl } from "@/lib/site";
+import { AskAomi } from "@/components/auctra/ask-aomi";
 import { Providers } from "./providers";
 
 const DESCRIPTION = "Tell Auctra what you want your money to do. It handles the rest.";
@@ -25,6 +26,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en">
       <body>
         <Providers>{children}</Providers>
+        <AskAomi />
       </body>
     </html>
   );
