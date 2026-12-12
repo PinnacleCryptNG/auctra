@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui";
+import { AskAomiButton } from "./ask-aomi";
 import { ChainChip } from "./chain-chip";
 import { Logo } from "./logo";
 
@@ -34,6 +35,9 @@ export function SiteHeader({ tone = "light" }: { tone?: "dark" | "light" }) {
             {item.label}
           </Link>
         ))}
+        <span className="ml-1 hidden sm:inline-flex">
+          <AskAomiButton size="sm" variant={dark ? "on-dark" : "secondary"} />
+        </span>
         <ButtonLink href="/dashboard" size="sm" variant={dark ? "on-dark" : "secondary"} className="ml-1">
           Sign in
         </ButtonLink>

@@ -123,6 +123,7 @@ Each execution moves through reserve, preflight, submit and confirm, with a uniq
 | AI | Claude via the Anthropic SDK (intent extraction only) |
 | Wallets | Privy embedded wallets, session signers and policies |
 | Chain | Monad Testnet, USDC, viem |
+| On-chain chat | [Aomi](https://aomi.dev) `@aomi-labs/widget` (guest mode, Monad Testnet) |
 | Data | Neon Postgres, Drizzle ORM |
 | Bot | Telegram Bot API and Mini App |
 | Hosting | Vercel, Upstash QStash (on-time wake-ups), GitHub Actions (backup scheduler) |
@@ -148,6 +149,7 @@ npm run dev
 | `QSTASH_TOKEN`, `QSTASH_URL` | Upstash QStash, for on-time runs (added by Vercel's Upstash QStash integration) |
 | `NEXT_PUBLIC_APP_URL` or `APP_URL` | Public URL, used for links and social previews (defaults to the Vercel production URL) |
 | `AUCTRA_NETWORK`, `MONAD_CHAIN_ID`, `MONAD_RPC_URL` | `testnet`, `10143`, Monad Testnet RPC |
+| `NEXT_PUBLIC_AOMI_BASE_URL`, `NEXT_PUBLIC_AOMI_AGENT`, `NEXT_PUBLIC_AOMI_API_KEY` | Optional. Leave empty for Aomi guest chat (`https://aomi.chat`, `aomi/main`, no key). |
 
 Privy key quorum details are in [docs/spike.md](docs/spike.md) and the comments in [.env.example](.env.example). The wallet needs testnet MON for gas and test USDC from Circle's faucet.
 

@@ -21,6 +21,20 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   env: { NEXT_PUBLIC_TELEGRAM_BOT_USERNAME: botUsername },
   poweredByHeader: false,
+  // Aomi guest chat never loads these. The widget still has a dynamic import
+  // for optional Privy Solana / smart-wallet and Para sign-in, and Turbopack
+  // resolves it at build time. Auctra's Privy v3 install does not include those
+  // peers. Point the optional entry points at an inert module so the build
+  // stays intact and guest chat does not pull them in.
+  turbopack: {
+    resolveAlias: {
+      "@privy-io/react-auth/solana": "./lib/stubs/optional-wallet-sdk.ts",
+      "@privy-io/react-auth/smart-wallets": "./lib/stubs/optional-wallet-sdk.ts",
+      "@getpara/react-sdk": "./lib/stubs/optional-wallet-sdk.ts",
+      "@getpara/wagmi-v2-connector": "./lib/stubs/optional-wallet-sdk.ts",
+      "@getpara/react-sdk/styles.css": "./lib/stubs/empty.css"
+    }
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   }

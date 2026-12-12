@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { AskAomiButton } from "@/components/auctra/ask-aomi";
 import { ConfirmationCard } from "@/components/auctra/confirmation-card";
 import { SiteFooter, SiteHeader, START_HREF, START_LABEL } from "@/components/auctra/site-chrome";
 import { ButtonLink, IconActivity, IconArrowRight, IconCheck, IconContacts, IconGauge, IconKey, IconShield, IconSkip, IconX } from "@/components/ui";
@@ -96,13 +97,14 @@ export default function Home() {
                 <p className="rise max-w-[34rem] text-[1.0625rem] leading-relaxed text-cloud/75" style={delay(120)}>
                   Say it once. Auctra pays, saves and sweeps for you, on time, every time.
                 </p>
-                <div className="rise flex flex-col gap-3 sm:flex-row" style={delay(220)}>
+                <div className="rise flex flex-col gap-3 sm:flex-row sm:flex-wrap" style={delay(220)}>
                   <ButtonLink href={START_HREF} size="lg" icon={<IconArrowRight />} className="flex-row-reverse">
                     {START_LABEL}
                   </ButtonLink>
                   <ButtonLink href="/#how" size="lg" variant="on-dark">
                     See how it works
                   </ButtonLink>
+                  <AskAomiButton variant="on-dark" size="lg" />
                 </div>
               </div>
 
